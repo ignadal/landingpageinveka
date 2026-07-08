@@ -1,0 +1,899 @@
+:root {
+    --bg-light: #ffffff;
+    --bg-gray: #f9fafb;
+    --text-dark: #111827;
+    --text-muted: #4b5563;
+    --text-light: #ffffff;
+    --accent-primary: #dc2626; /* Vibrant Red */
+    --accent-secondary: #991b1b; /* Deep Red */
+    --accent-glow: rgba(220, 38, 38, 0.3);
+    
+    /* White theme glass */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(220, 38, 38, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Typography */
+.text-gradient {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Navbar Floating Rounded Box */
+.navbar {
+    position: fixed;
+    top: 1.5rem; /* Mengambang sedikit dari atas */
+    left: 5%;
+    width: 90%;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    /* Gradasi warna merah terang ke merah gelap dengan transparansi elegan */
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.85) 0%, rgba(153, 27, 27, 0.95) 100%);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 50px; /* Ujung membulat (tidak lancip) */
+    box-shadow: 0 15px 35px rgba(220, 38, 38, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.15); /* Aksen garis tipis pinggiran */
+    transition: all 0.3s ease;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #ffffff; /* Ubah ke putih karena background merah */
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ffffff; /* Teks putih */
+    font-weight: 600;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    transform: translateY(-2px);
+}
+
+/* Ubah tombol di navbar agar tidak merah-merah (blend in) */
+.navbar .btn-primary {
+    background: #ffffff !important;
+    color: var(--accent-primary) !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.navbar .btn-primary:hover {
+    background: #fff4f4 !important;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #fff !important;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    box-shadow: 0 10px 20px rgba(220, 38, 38, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(220, 38, 38, 0.4);
+}
+
+.btn-secondary {
+    background: #fff;
+    color: var(--accent-primary);
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--accent-primary);
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-secondary:hover {
+    background: var(--accent-primary);
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(220, 38, 38, 0.2);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10rem 5% 4rem;
+    position: relative;
+    background-color: #ffffff;
+    /* Efek jaring/grid arsitektur tipis di background */
+    background-image: 
+        linear-gradient(rgba(220, 38, 38, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(220, 38, 38, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    overflow: hidden;
+}
+
+/* Glowing red ambient light di tengah hero */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70vw;
+    height: 70vw;
+    max-width: 900px;
+    max-height: 900px;
+    background: radial-gradient(circle, rgba(220,38,38,0.12) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    z-index: 1;
+    filter: blur(50px);
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 800px;
+    z-index: 2;
+    position: relative;
+    margin-top: 0;
+}
+
+.hero-title {
+    font-size: clamp(4rem, 8vw, 7rem); /* Diperbesar agar terkesan lebih kuat dan dominan */
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 5rem; /* above wave */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    z-index: 2;
+}
+
+.scroll-indicator p {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent-primary);
+    font-weight: 700;
+}
+
+.mouse {
+    width: 26px;
+    height: 40px;
+    border: 2px solid var(--accent-primary);
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    padding-top: 6px;
+}
+
+.wheel {
+    width: 4px;
+    height: 8px;
+    background: var(--accent-primary);
+    border-radius: 2px;
+    animation: scroll 1.5s cubic-bezier(0.15, 0.41, 0.69, 0.94) infinite;
+}
+
+@keyframes scroll {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(15px); opacity: 0; }
+}
+
+/* Animated Waves */
+.wave-animated {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    line-height: 0;
+}
+
+.waves {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin-bottom: -7px; /* Menutup celah kecil (gap) di browser Safari */
+}
+
+.parallax > use {
+    animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+}
+
+.parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 7s; }
+.parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 10s; }
+.parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 13s; }
+.parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 20s; }
+
+@keyframes move-forever {
+    0% { transform: translate3d(-90px, 0, 0); }
+    100% { transform: translate3d(85px, 0, 0); }
+}
+
+/* Story Section (3D Animation) */
+.story-section {
+    position: relative;
+    background: var(--bg-gray);
+}
+
+.canvas-container {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#webgl-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.story-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 5%;
+    margin-top: -100vh;
+}
+
+.story-step {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.story-step .glass-card {
+    max-width: 500px;
+}
+
+.story-step.right {
+    justify-content: flex-end;
+}
+
+/* Light Glass Cards */
+.light-glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 1);
+    border-radius: 24px;
+    padding: 3rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05), 0 0 0 1px rgba(220, 38, 38, 0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.light-glass:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px rgba(220, 38, 38, 0.1), 0 0 0 1px var(--accent-primary);
+}
+
+.step-number {
+    font-family: 'Outfit', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    color: rgba(220, 38, 38, 0.1);
+    line-height: 1;
+    margin-bottom: 1rem;
+    position: absolute;
+    top: 25px; /* Diturunkan agar tidak mepet batas atas */
+    right: 30px;
+    z-index: -1;
+}
+
+.light-glass h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.light-glass p {
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+/* Products Section */
+.products-section {
+    padding: 8rem 5% 12rem;
+    background-color: #fff4f4;
+    text-align: center;
+    position: relative;
+}
+
+.section-title {
+    font-size: 3.5rem;
+    margin-bottom: 5rem;
+    color: var(--text-dark);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 3rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.white-card {
+    background: #fff;
+    padding: 3rem 2rem;
+    border-radius: 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.04);
+    border: 1px solid rgba(220, 38, 38, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.white-card:hover {
+    transform: translateY(-10px);
+}
+
+.white-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+}
+
+.feature-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+}
+
+.white-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.white-card p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Contact Section */
+.contact-section {
+    padding: 6rem 5% 10rem;
+    display: flex;
+    justify-content: center;
+    background: #fff;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1200px;
+    width: 100%;
+    padding: 4rem;
+    box-shadow: 0 20px 50px rgba(220, 38, 38, 0.08);
+}
+
+.contact-info h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.contact-info p {
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.contact-item .icon {
+    width: 56px;
+    height: 56px;
+    background: #fff4f4;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+}
+
+.contact-item p {
+    margin: 0;
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    color: var(--text-dark);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    background: #fff;
+}
+
+.w-full {
+    width: 100%;
+}
+
+/* Footer */
+footer {
+    padding: 3rem 5%;
+    text-align: center;
+    background: #111827;
+}
+
+footer .logo {
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+footer p {
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+        padding: 2.5rem;
+    }
+    
+    .story-step .glass-card {
+        max-width: 100%;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.95);
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        top: 1rem;
+        left: 3%;
+        width: 94%;
+        padding: 1rem 1.5rem;
+        border-radius: 30px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+    
+    /* Ubah tombol kontak menjadi icon bulat khusus mobile */
+    .btn-nav-contact .text {
+        display: none;
+    }
+    
+    .btn-nav-contact .icon {
+        display: inline-block !important;
+    }
+    
+    .navbar .btn-nav-contact {
+        padding: 0.7rem;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        aspect-ratio: 1 / 1;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+}
+
+/* Footer Black Landing Page */
+.footer-black {
+    background-color: #050505;
+    color: #ffffff;
+    padding: 5rem 5% 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-black h3 {
+    letter-spacing: -0.5px;
+}
+
+/* Modal WhatsApp Popup */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-box {
+    background: #ffffff;
+    padding: 3rem 2rem;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    position: relative;
+    transform: translateY(30px) scale(0.95);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.modal-overlay.active .modal-box {
+    transform: translateY(0) scale(1);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: #999;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.btn-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #25D366 !important;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-wa:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 25px rgba(37, 211, 102, 0.4);
+}
+
+/* ==========================================================================
+   FAQ Section (Netflix Style)
+   ========================================================================== */
+.faq-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.faq-item {
+    margin-bottom: 8px; /* Jarak khas antar kotak FAQ Netflix */
+}
+
+.faq-question {
+    width: 100%;
+    background-color: #2d2d2d; /* Abu-abu gelap khas Netflix */
+    color: white;
+    font-size: 1.5rem;
+    padding: 1.5rem;
+    border: none;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.faq-question:hover {
+    background-color: #414141; /* Efek hover sedikit lebih terang */
+}
+
+.faq-icon {
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg); /* Mengubah ikon + menjadi X (silang) */
+}
+
+.faq-answer {
+    background-color: #2d2d2d;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0.5, 0, 0.1, 1), padding 0.3s ease;
+    border-top: 1px solid #0f0f0f;
+}
+
+.faq-answer p {
+    padding: 0 1.5rem;
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #f1f1f1;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 1000px;
+    padding: 1.5rem 0;
+}
+
+.faq-item.active .faq-answer p {
+    opacity: 1;
+}
+
+/* Responsive FAQ */
+@media (max-width: 768px) {
+    .faq-question {
+        font-size: 1.2rem;
+        padding: 1rem;
+    }
+    .faq-answer p {
+        font-size: 1rem;
+    }
+    .faq-item.active .faq-answer {
+        padding: 1rem 0;
+    }
+}
+
+/* ==========================================================================
+   Top 5 Products Carousel Section
+   ========================================================================== */
+.top-products {
+    padding: 2rem 5% 4rem; /* Kurangi padding atas karena sudah ada gelombang pemisah */
+    background: #ffffff; /* Ubah ke putih murni untuk memberi separasi dari abu-abu story section */
+    position: relative;
+    z-index: 10;
+}
+
+.products-header {
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.carousel-nav {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-primary);
+    background: transparent;
+    color: var(--accent-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: var(--accent-primary);
+    color: white;
+}
+
+.carousel-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 20px 5px 50px 5px; /* Padding ekstra agar animasi hover & bayangan tidak terpotong (clipped) */
+    /* Menyembunyikan scrollbar bawaan browser */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.carousel-container::-webkit-scrollbar {
+    display: none;
+}
+
+.product-card {
+    /* Flex basis = 33.333% dikurangi gap untuk menampilkan 3 card per layar */
+    flex: 0 0 calc(33.333% - 1.34rem); 
+    background: #ffffff;
+    border: 1px solid var(--accent-primary); /* Border merah solid yang jelas namun tipis */
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    scroll-snap-align: start;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    border-color: var(--accent-primary);
+}
+
+.product-card .icon-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--accent-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover .icon-wrapper {
+    background: var(--accent-primary);
+    color: white;
+}
+
+.product-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.product-card p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Responsivitas Carousel */
+@media (max-width: 900px) {
+    .product-card { 
+        flex: 0 0 calc(50% - 1rem); /* Tampilkan 2 card */
+    }
+}
+
+@media (max-width: 600px) {
+    .products-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+    .carousel-nav {
+        display: none; /* Sembunyikan tombol panah, dorong user swipe natural */
+    }
+    .product-card { 
+        flex: 0 0 85%; /* Tampilkan 85% card agar ujung card sebelahnya terlihat (mengintip) */
+    }
+}
